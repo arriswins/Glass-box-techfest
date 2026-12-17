@@ -1,0 +1,22 @@
+# OPTIONAL for paper/demo only. Delta private API may reject non-Indian egress.
+services:
+  - type: web
+    name: glassbox-techfest
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: GLASSBOX_HOSTED
+        value: "1"
+      - key: GLASSBOX_JUDGE_MODE
+        value: "1"
+      - key: GLASSBOX_ALLOW_LIVE_TRADING
+        value: "0"
+      - key: GLASSBOX_ACCESS_PASSWORD
+        sync: false
+      - key: NVIDIA_API_KEY
+        sync: false

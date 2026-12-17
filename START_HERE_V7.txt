@@ -1,0 +1,68 @@
+GLASSBOX V7    /    WINDOWS    /    DELTA INDIA DEMO
+
+1    EXTRACT THE FULL RELEASE
+
+Stop any earlier bot and check Delta Demo for outstanding positions and orders.
+Close the old GlassBox backend. Keep your old folder. Use Extract All on this ZIP
+into a NEW folder. Open GlassBox, the folder containing server.py.
+
+This version includes backend changes. Copying static alone will fail.
+Leave .venv and .env behind. No Delta keys go in files.
+
+V6.2 and V7 use the same Windows data locations by default. Back up the relevant
+folder while all servers are stopped. Use Windows + R to open the path.
+
+  Local workspace      %LOCALAPPDATA%\GlassBoxPaperV3
+  Judge workspace      %LOCALAPPDATA%\GlassBoxHosted
+
+Open V7 with the same launcher and Windows account to see those saved strategies.
+The two workspaces have separate databases. A hosted link has a shared strategy
+library and paper journal. Exchange credentials belong to the connected browser.
+
+2    CHOOSE ONE LAUNCHER
+
+Local testing     Double-click start_windows.bat. Use http://127.0.0.1:8013
+Judges            Copy your official cloudflared.exe into the new GlassBox folder
+                  if it is not already on PATH. Double-click launch_judge_host.bat.
+                  Choose a new access password of at least 16 characters.
+                  Open the HTTPS trycloudflare.com link in the terminal.
+                  Browser username is glassbox. Share the site password privately.
+                  Keep the server, tunnel and laptop running. Restarting changes
+                  the URL. Use the HTTPS link for the judge login and connection.
+
+Python 3.12 with the py launcher is recommended. Initial setup needs internet.
+Run only one server and worker per workspace. Check that the header says V7.
+Keep account secrets out of screenshots, chat, GitHub and the judge password.
+
+3    CONNECT AND AUTHORIZE
+
+Use Delta Exchange Connection > Delta Demo > Connect & verify account.
+Enter the key and secret created at https://demo.delta.exchange/ in your own
+trusted browser. Your key needs Read and Trading access. If Delta rejects the IP,
+check the permitted outbound IP of the machine running the backend. A successful
+balance read verifies account access. Delta checks order permission on submission.
+
+Choose or save a linear USD futures strategy. For a short session a 1m timeframe
+gives frequent checks. Leave no existing position or orders on that contract.
+Open Automated Delta Demo. Check available margin and exchange leverage.
+Enter the margin allocation in USD and the requested whole lots. Review automation.
+Read the displayed rules and limits. Type START DELTA DEMO and click
+Start automated trading. Review expires in two minutes. Each session lasts up
+to 25 minutes. Use the same browser to monitor and control it.
+
+4    VERIFY AND STOP
+
+A matching completed candle and the risk checks are both required. No signal can
+mean no trade for the whole session. Approval authorizes submission. Only a fill
+changes the exchange position. Cross-check the order ID and quantity in Delta Demo.
+A blocked, unfilled, rejected or unresolved order is recorded separately.
+
+Pause entries keeps exit checks active. Stop & close or Emergency stop blocks
+new entries and requests a reduce-only exit for the confirmed bot position.
+Reconcile order reads the outcome again. If status is unknown or the connection
+fails, inspect and resolve positions and leftover orders directly on Delta Demo.
+A close attempt can remain unfilled. Closing a tab does not stop the server.
+Check that the position is flat and outstanding orders are cleared before closing
+the backend. A crash or restart cannot guarantee an exit or resume the bot.
+
+Paper Trading remains local and uses virtual capital. It cannot create Delta fills.

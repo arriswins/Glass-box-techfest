@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+storage/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.sqlite*
+*.log
+cloudflared.exe
+cloudflared*.exe
+*.zip

@@ -1,0 +1,26 @@
+Glass-Box Bot V7    /    Release verification    /    17 Dec 2026
+
+Base release: GlassBox_V6_2_Institutional_UI.zip
+New files: demo_bot.py, static/demo-bot.js, tests/test_demo_bot.py and START_HERE_V7.txt
+Application release 7.0. The legacy health.version field remains 6.1 for API compatibility.
+
+62 automated tests passed in the build environment, including 27 additional Demo
+cases. All exchange account activity in tests was simulated. The existing paper
+engine, complete Paper Trading HTML section, core.py, rule_engine.py, ml_model.py,
+nemotron.py, ML data and model artifacts were compared with the V6.2 release.
+
+Chromium checks on Linux used 1280x720 and 1440x900 viewports. The browser used
+a real FastAPI backend with simulated exchange I/O. Connection, balance, review,
+signal handling, resize, position, pause, resume, emergency close, event journal
+and the Paper Trading tab were exercised. The HTTPS judge session, access password
+and browser isolation were checked using a FastAPI test client.
+
+Public Delta India testnet BTCUSD contract metadata, quote and 250 one-minute
+candles were read. A separate offline replay with those inputs and a simulated
+account produced a LONG signal and a resize from 8 lots to 5. This is a single
+integration check. It provides no evidence of profitability or future performance.
+
+Private Delta credentials, genuine testnet order placement, actual fills, Windows
+launchers, a live Cloudflare tunnel and NVIDIA credentials were not exercised
+against the user's services. Operator verification is required before judging.
+Use Stop & close and verify the final exchange state before shutting down.
